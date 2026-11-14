@@ -110,3 +110,14 @@ The collection includes 4 organized folders with pre-configured request bodies a
 2. **02 - Learner Direct Onboarding Flow**
 3. **03 - Venture / Mentor / Investor Approval Flow**
 4. **04 - Manager Approval & Deactivation Flow**
+
+## ☁️ Render Deployment
+
+The repository includes `render.yaml`, which defines the Spring Boot web service and
+its PostgreSQL database. In Render, choose **New → Blueprint**, connect the GitHub
+repository, and apply the blueprint. Add `MAIL_USERNAME` and `MAIL_PASSWORD` in the
+service environment variables if email verification is required.
+
+Render provides the API URL after the first successful deployment. The service uses
+the `PORT` value supplied by Render and connects to the provisioned PostgreSQL
+database automatically.
