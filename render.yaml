@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: virtual-incubator-backend
+    runtime: java
+    plan: free
+    buildCommand: mvn -DskipTests package
+    startCommand: sh -c 'DB_URL="jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}" exec java -Dserver.port=$PORT -jar target/virtual-incubator-1.0.0.jar'
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: virtual-incubator-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: virtual-incubator-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: virtual-incubator-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: virtual-incubator-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: virtual-incubator-db
+          property: password
+      - key: DB_DRIVER
+        value: org.postgresql.Driver
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+
+databases:
+  - name: virtual-incubator-db
+    plan: free
