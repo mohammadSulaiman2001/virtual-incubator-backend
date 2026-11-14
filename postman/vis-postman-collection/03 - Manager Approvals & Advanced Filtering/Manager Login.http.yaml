@@ -1,0 +1,31 @@
+method: post
+url: "{{baseUrl}}/api/auth/login"
+name: Manager Login
+parameters:
+  header:
+    - name: Content-Type
+      value: application/json
+requestBody:
+  type: application/json
+  data: |-
+    {
+      "email": "manager@vis.com",
+      "password": "Manager@123"
+    }
+postProcessors:
+  - id: post_fn8rlB2P
+    type: customScript
+    data: |-
+      pm.test("Status code is 200 OK", function () {
+          pm.response.to.have.status(200);
+      });
+      var jsonData = pm.response.json();
+      pm.test("Manager JWT extracted", function () {
+          pm.expect(jsonData.data.token).to.not.be.empty;
+      });
+      if (jsonData.data && jsonData.data.token) {
+          pm.collectionVariables.set("managerToken", jsonData.data.token);
+          console.log("Saved managerToken: " + jsonData.data.token);
+      }
+    defaultEnable: true
+    enable: true

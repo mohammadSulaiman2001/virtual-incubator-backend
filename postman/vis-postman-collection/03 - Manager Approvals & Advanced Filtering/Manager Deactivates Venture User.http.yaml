@@ -1,0 +1,28 @@
+method: patch
+url: "{{baseUrl}}/api/manager/{{pendingUserId}}/deactivate"
+name: Manager Deactivates Venture User
+parameters:
+  header:
+    - name: Authorization
+      value: Bearer {{managerToken}}
+    - name: Content-Type
+      value: application/json
+requestBody:
+  type: application/json
+  data: |-
+    {
+      "reason": "Policy non-compliance regarding pitch deck materials"
+    }
+postProcessors:
+  - id: post_F9OSBkiQ
+    type: customScript
+    data: |-
+      pm.test("Status code is 200 OK", function () {
+          pm.response.to.have.status(200);
+      });
+      var jsonData = pm.response.json();
+      pm.test("User transitioned to DEACTIVATED", function () {
+          pm.expect(jsonData.data.status).to.eql("DEACTIVATED");
+      });
+    defaultEnable: true
+    enable: true

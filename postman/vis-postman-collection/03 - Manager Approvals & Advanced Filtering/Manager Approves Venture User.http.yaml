@@ -1,0 +1,20 @@
+method: patch
+url: "{{baseUrl}}/api/manager/{{pendingUserId}}/approve"
+name: Manager Approves Venture User
+parameters:
+  header:
+    - name: Authorization
+      value: Bearer {{managerToken}}
+postProcessors:
+  - id: post_bhKCp0PO
+    type: customScript
+    data: |-
+      pm.test("Status code is 200 OK", function () {
+          pm.response.to.have.status(200);
+      });
+      var jsonData = pm.response.json();
+      pm.test("Venture status transitioned to ACTIVE", function () {
+          pm.expect(jsonData.data.status).to.eql("ACTIVE");
+      });
+    defaultEnable: true
+    enable: true

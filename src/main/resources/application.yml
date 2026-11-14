@@ -1,0 +1,69 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+spring:
+  application:
+    name: virtual-incubator
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+  datasource:
+    url: jdbc:mysql://localhost:3306/vis_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: ""
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:google-oauth-client-id-placeholder}
+            client-secret: ${GOOGLE_CLIENT_SECRET:google-oauth-client-secret-placeholder}
+            scope:
+              - openid
+              - profile
+              - email
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  mail:
+    host: ${MAIL_HOST:sandbox.smtp.mailtrap.io}
+    port: ${MAIL_PORT:2525}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+app:
+  storage:
+    type: local
+    upload-dir: ./uploads
+    s3:
+      bucket: ${AWS_S3_BUCKET:virtual-incubator-bucket}
+      region: ${AWS_REGION:us-east-1}
+      public-base-url: ${AWS_S3_BASE_URL:https://virtual-incubator-bucket.s3.amazonaws.com}
+  jwt:
+    # 256-bit base64-encoded secret key
+    secret: ${JWT_SECRET:change-me-in-environment}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000} # 24 hours
+  email:
+    verification-base-url: http://localhost:8080/api/auth/verify
+    token-expiration-hours: 24
+    from: no-reply@vis.com
+  cors:
+    allowed-origins: "*"
+    allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+    allowed-headers: "*"

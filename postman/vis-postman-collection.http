@@ -1,0 +1,785 @@
+# Virtual Incubator System (VIS) API
+
+###
+# group: 01 - Admin & CMS Setup
+# @name Admin Login
+POST http://localhost:8080/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@vis.com",
+  "password": "Admin@123"
+}
+
+> {%
+    TODO: migrate to HTTP Client Response handler API
+    pm.test("Status code is 200 OK", function () {
+        pm.response.to.have.status(200);
+    });
+    var jsonData = pm.response.json();
+    pm.test("Admin JWT token extracted", function () {
+        pm.expect(jsonData.success).to.be.true;
+        pm.expect(jsonData.data.token).to.not.be.empty;
+    });
+    if (jsonData.data && jsonData.data.token) {
+        pm.collectionVariables.set("adminToken", jsonData.data.token);
+        console.log("Saved adminToken: " + jsonData.data.token);
+    }
+%}
+
+###
+# group: 01 - Admin & CMS Setup
+# @name Fetch Dynamic Signup Schema (VENTURE)
+GET {{baseUrl}}/api/v1/cms/forms/VENTURE
+
+> {%
+    // TODO: migrate to HTTP Client Response handler API
+    // pm.test("Status code is 200 OK", function () {
+    //     pm.response.to.have.status(200);
+    // });
+    // var jsonData = pm.response.json();
+    // pm.test("Returned dynamic fields for VENTURE", function () {
+    //     pm.expect(jsonData.success).to.be.true;
+    //     pm.expect(jsonData.data).to.be.an("array");
+    // });
+%}
+
+###
+# group: 01 - Admin & CMS Setup
+# @name Admin Adds Custom Dynamic Field for VENTURE
+POST {{baseUrl}}/api/v1/cms/forms
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "targetRole": "VENTURE",
+  "fieldKey": "businessModel",
+  "label": "Primary Business Model",
+  "fieldType": "SELECT",
+  "required": false,
+  "validationRegex": null,
+  "selectOptionsJson": "[\"B2B SaaS\", \"B2C Marketplace\", \"D2C\", \"Fintech\", \"DeepTech\"]",
+  "displayOrder": 5,
+  "active": true
+}
+
+> {%
+    // TODO: migrate to HTTP Client Response handler API
+    // pm.test("Status code is 201 Created or 409 Conflict", function () {
+    //     pm.expect(pm.response.code).to.be.oneOf([201, 409]);
+    // });
+%}
+
+###
+# group: 02 - Learner Direct Onboarding Flow
+# @name Register Learner with Dynamic CMS Fields
+//< {%
+    // TODO: migrate to HTTP Client Pre-request handler API
+    // var timestamp = new Date().getTime();
+    // pm.collectionVariables.set("learnerEmail", "learner_" + timestamp + "@vis.com");
+//%}
+POST {{baseUrl}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "email": "{{learnerEmail}}",
+  "password": "Password@123",
+  "firstName": "Alex",
+  "lastName": "Learner",
+  "phoneNumber": "+1122334455",
+  "role": "LEARNER",
+  "dynamicFields": {
+    "educationLevel": "Bachelor's Degree",
+    "areaOfInterest": "Artificial Intelligence"
+  }
+}
+
+> {%
+    // TODO: migrate to HTTP Client Response handler API
+    // pm.test("Status code is 201 Created", function () {
+    //     pm.response.to.have.status(201);
+    // });
+    // var jsonData = pm.response.json();
+    // pm.test("Account status is PENDING_EMAIL_VERIFICATION", function () {
+    //     pm.expect(jsonData.data.status).to.eql("PENDING_EMAIL_VERIFICATION");
+    // });
+    // var token = jsonData.data.verificationToken || pm.response.headers.get("X-Debug-Verification-Token");
+    // if (token) {
+    //     pm.collectionVariables.set("verificationToken", token);
+    //     console.log("Saved verificationToken: " + token);
+    // }
+%}
+
+###
+# group: 02 - Learner Direct Onboarding Flow
+# @name Negative Test - Learner Login Before Verification (403)
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{learnerEmail}}",
+  "password": "Password@123"
+}
+
+> {%
+    // TODO: migrate to HTTP Client Response handler API
+    // pm.test("Status code is 403 Forbidden", function () {
+    //     pm.response.to.have.status(403);
+    // });
+    // var jsonData = pm.response.json();
+    // pm.test("Current status indicates PENDING_EMAIL_VERIFICATION", function () {
+    //     pm.expect(jsonData.data.accountStatus).to.eql("PENDING_EMAIL_VERIFICATION");
+    // });
+%}
+
+###
+# group: 02 - Learner Direct Onboarding Flow
+# @name Verify Learner Email
+GET {{baseUrl}}/api/v1/auth/verify-email?
+    token={{verificationToken}}
+
+> {%
+    // TODO: migrate to HTTP Client Response handler API
+    // pm.test("Status code is 200 OK", function () {
+    //     pm.response.to.have.status(200);
+    // });
+    // var jsonData = pm.response.json();
+    // pm.test("Learner status transitions directly to ACTIVE", function () {
+    //     pm.expect(jsonData.data.newStatus).to.eql("ACTIVE");
+    // });
+%}
+
+###
+# group: 02 - Learner Direct Onboarding Flow
+# @name Learner Login (ACTIVE)
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{learnerEmail}}",
+  "password": "Password@123"
+}
+
+> {%
+    // TODO: migrate to HTTP Client Response handler API
+    // pm.test("Status code is 200 OK", function () {
+    //     pm.response.to.have.status(200);
+    // });
+    // var jsonData = pm.response.json();
+    // pm.test("Learner successfully received JWT", function () {
+    //     pm.expect(jsonData.data.token).to.not.be.empty;
+    //     pm.expect(jsonData.data.status).to.eql("ACTIVE");
+    // });
+    // if (jsonData.data && jsonData.data.token) {
+    //     pm.collectionVariables.set("userToken", jsonData.data.token);
+    // }
+%}
+
+###
+# group: 03 - Venture / Mentor / Investor Approval Flow
+# @name Register Venture with Dynamic CMS Fields
+//< {%
+    // TODO: migrate to HTTP Client Pre-request handler API
+    // var timestamp = new Date().getTime();
+    // pm.collectionVariables.set("ventureEmail", "venture_" + timestamp + "@vis.com");
+//%}
+POST {{baseUrl}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "email": "{{ventureEmail}}",
+  "password": "Password@123",
+  "firstName": "Sarah",
+  "lastName": "Founder",
+  "phoneNumber": "+1987654321",
+  "role": "VENTURE",
+  "dynamicFields": {
+    "companyName": "Alpha AI Labs",
+    "pitchDeckUrl": "https://alphaailabs.com/deck.pdf",
+    "fundingStage": "Seed",
+    "teamSize": "8"
+  }
+}
+
+> {%
+    // TODO: migrate to HTTP Client Response handler API
+    // pm.test("Status code is 201 Created", function () {
+    //     pm.response.to.have.status(201);
+    // });
+    // var jsonData = pm.response.json();
+    // pm.test("Venture registered in PENDING_EMAIL_VERIFICATION", function () {
+    //     pm.expect(jsonData.data.status).to.eql("PENDING_EMAIL_VERIFICATION");
+    // });
+    // if (jsonData.data && jsonData.data.userId) {
+    //     pm.collectionVariables.set("pendingUserId", jsonData.data.userId);
+    // }
+    // var token = jsonData.data.verificationToken || pm.response.headers.get("X-Debug-Verification-Token");
+    // if (token) {
+    //     pm.collectionVariables.set("verificationToken", token);
+    // }
+%}
+
+###
+# group: 03 - Venture / Mentor / Investor Approval Flow
+# @name Negative Test - Venture Login Before Email Verification (403)
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{ventureEmail}}",
+  "password": "Password@123"
+}
+
+> {%
+    // TODO: migrate to HTTP Client Response handler API
+    // pm.test("Status code is 403 Forbidden", function () {
+    //     pm.response.to.have.status(403);
+    // });
+    // var jsonData = pm.response.json();
+    // pm.test("Asserts status is PENDING_EMAIL_VERIFICATION", function () {
+    //     pm.expect(jsonData.data.accountStatus).to.eql("PENDING_EMAIL_VERIFICATION");
+    // });
+%}
+
+###
+# group: 03 - Venture / Mentor / Investor Approval Flow
+# @name Verify Venture Email
+GET {{baseUrl}}/api/v1/auth/verify-email?
+    token={{verificationToken}}
+
+> {%
+    // TODO: migrate to HTTP Client Response handler API
+    // pm.test("Status code is 200 OK", function () {
+    //     pm.response.to.have.status(200);
+    // });
+    // var jsonData = pm.response.json();
+    // pm.test("Venture status is now PENDING_MANAGER_APPROVAL", function () {
+    //     pm.expect(jsonData.data.newStatus).to.eql("PENDING_MANAGER_APPROVAL");
+    // });
+%}
+
+###
+# group: 03 - Venture / Mentor / Investor Approval Flow
+# @name Negative Test - Venture Login Before Manager Approval (403)
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{ventureEmail}}",
+  "password": "Password@123"
+}
+
+> {%
+    // TODO: migrate to HTTP Client Response handler API
+    // pm.test("Status code is 403 Forbidden", function () {
+    //     pm.response.to.have.status(403);
+    // });
+    // var jsonData = pm.response.json();
+    // pm.test("Asserts status is PENDING_MANAGER_APPROVAL", function () {
+    //     pm.expect(jsonData.data.accountStatus).to.eql("PENDING_MANAGER_APPROVAL");
+    // });
+%}
+
+###
+# group: 04 - Manager Approval & Deactivation Flow
+# @name Manager Login
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "manager@vis.com",
+  "password": "Manager@123"
+}
+
+> {%
+    // TODO: migrate to HTTP Client Response handler API
+    // pm.test("Status code is 200 OK", function () {
+    //     pm.response.to.have.status(200);
+    // });
+    // var jsonData = pm.response.json();
+    // pm.test("Manager JWT extracted", function () {
+    //     pm.expect(jsonData.data.token).to.not.be.empty;
+    // });
+    // if (jsonData.data && jsonData.data.token) {
+    //     pm.collectionVariables.set("managerToken", jsonData.data.token);
+    //     console.log("Saved managerToken: " + jsonData.data.token);
+    // }
+%}
+
+###
+# group: 04 - Manager Approval & Deactivation Flow
+# @name List Pending Users (Manager)
+GET {{baseUrl}}/api/v1/management/users?
+    status=PENDING_MANAGER_APPROVAL
+Authorization: Bearer {{managerToken}}
+
+> {%
+    // TODO: migrate to HTTP Client Response handler API
+    // pm.test("Status code is 200 OK", function () {
+    //     pm.response.to.have.status(200);
+    // });
+    // var jsonData = pm.response.json();
+    // pm.test("Pending users list returned with submitted dynamic fields", function () {
+    //     pm.expect(jsonData.data).to.be.an("array");
+    // });
+%}
+
+###
+# group: 04 - Manager Approval & Deactivation Flow
+# @name Manager Approves Venture User
+PATCH {{baseUrl}}/api/v1/management/users/{{pendingUserId}}/approve
+Authorization: Bearer {{managerToken}}
+
+> {%
+    // TODO: migrate to HTTP Client Response handler API
+    // pm.test("Status code is 200 OK", function () {
+    //     pm.response.to.have.status(200);
+    // });
+    // var jsonData = pm.response.json();
+    // pm.test("Venture status transitioned to ACTIVE", function () {
+    //     pm.expect(jsonData.data.status).to.eql("ACTIVE");
+    // });
+%}
+
+###
+# group: 04 - Manager Approval & Deactivation Flow
+# @name Venture Login (Approved -> 200 OK)
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{ventureEmail}}",
+  "password": "Password@123"
+}
+
+> {%
+    // TODO: migrate to HTTP Client Response handler API
+    // pm.test("Status code is 200 OK", function () {
+    //     pm.response.to.have.status(200);
+    // });
+    // var jsonData = pm.response.json();
+    // pm.test("Venture successfully logged in", function () {
+    //     pm.expect(jsonData.data.token).to.not.be.empty;
+    //     pm.expect(jsonData.data.status).to.eql("ACTIVE");
+    // });
+    // if (jsonData.data && jsonData.data.token) {
+    //     pm.collectionVariables.set("userToken", jsonData.data.token);
+    // }
+%}
+
+###
+# group: 04 - Manager Approval & Deactivation Flow
+# @name Manager Deactivates Venture User
+PATCH {{baseUrl}}/api/v1/management/users/{{pendingUserId}}/deactivate
+Authorization: Bearer {{managerToken}}
+Content-Type: application/json
+
+{
+  "reason": "Policy non-compliance regarding pitch deck materials"
+}
+
+> {%
+    // TODO: migrate to HTTP Client Response handler API
+    // pm.test("Status code is 200 OK", function () {
+    //     pm.response.to.have.status(200);
+    // });
+    // var jsonData = pm.response.json();
+    // pm.test("User transitioned to DEACTIVATED", function () {
+    //     pm.expect(jsonData.data.status).to.eql("DEACTIVATED");
+    // });
+%}
+
+###
+# group: 04 - Manager Approval & Deactivation Flow
+# @name Negative Test - Venture Login After Deactivation (403)
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{ventureEmail}}",
+  "password": "Password@123"
+}
+
+> {%
+    // TODO: migrate to HTTP Client Response handler API
+    // pm.test("Status code is 403 Forbidden", function () {
+    //     pm.response.to.have.status(403);
+    // });
+    // var jsonData = pm.response.json();
+    // pm.test("Asserts status is DEACTIVATED", function () {
+    //     pm.expect(jsonData.data.accountStatus).to.eql("DEACTIVATED");
+    // });
+%}
+
+
+###
+# group: 09 - OTP & Either-Or Account Verification (Email & WhatsApp)
+# @name 1. Register Venture Account for OTP Flow
+POST {{baseUrl}}/api/auth/signup
+Content-Type: application/json
+
+{
+  "email": "{{otpIdentifier}}",
+  "password": "Password@123",
+  "firstName": "Faisal",
+  "lastName": "Al-Saud",
+  "phoneNumber": "{{whatsappPhone}}",
+  "role": "VENTURE",
+  "dynamicFields": {
+    "companyName": "Vision Tech Ventures",
+    "pitchDeckUrl": "https://example.com/pitch.pdf",
+    "fundingStage": "Seed"
+  }
+}
+
+###
+# group: 09 - OTP & Either-Or Account Verification (Email & WhatsApp)
+# @name 2. Negative Test - Login Unverified Account (Enforces Either/Or Rule - English)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+Accept-Language: en
+
+{
+  "email": "{{otpIdentifier}}",
+  "password": "Password@123"
+}
+
+###
+# group: 09 - OTP & Either-Or Account Verification (Email & WhatsApp)
+# @name 3. Negative Test - Login Unverified Account (Arabic Localization)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+Accept-Language: ar
+
+{
+  "email": "{{otpIdentifier}}",
+  "password": "Password@123"
+}
+
+###
+# group: 09 - OTP & Either-Or Account Verification (Email & WhatsApp)
+# @name 4. Send OTP via Email (REGISTRATION)
+POST {{baseUrl}}/api/auth/otp/send
+Content-Type: application/json
+
+{
+  "identifier": "{{otpIdentifier}}",
+  "channel": "EMAIL",
+  "purpose": "REGISTRATION"
+}
+
+###
+# group: 09 - OTP & Either-Or Account Verification (Email & WhatsApp)
+# @name 5. Send OTP via WhatsApp (REGISTRATION)
+POST {{baseUrl}}/api/auth/otp/send
+Content-Type: application/json
+
+{
+  "identifier": "{{whatsappPhone}}",
+  "channel": "WHATSAPP",
+  "purpose": "REGISTRATION"
+}
+
+###
+# group: 09 - OTP & Either-Or Account Verification (Email & WhatsApp)
+# @name 6. Debug - Get Latest Email OTP Code
+GET {{baseUrl}}/api/auth/otp/debug?identifier={{otpIdentifier}}
+
+###
+# group: 09 - OTP & Either-Or Account Verification (Email & WhatsApp)
+# @name 7. Negative Test - Verify with Invalid OTP Code (400)
+POST {{baseUrl}}/api/auth/otp/verify
+Content-Type: application/json
+
+{
+  "identifier": "{{otpIdentifier}}",
+  "otpCode": "000000",
+  "channel": "EMAIL",
+  "purpose": "REGISTRATION"
+}
+
+###
+# group: 09 - OTP & Either-Or Account Verification (Email & WhatsApp)
+# @name 8. Verify OTP via Email -> Auto-Activate User & Return JWT
+POST {{baseUrl}}/api/auth/otp/verify
+Content-Type: application/json
+
+{
+  "identifier": "{{otpIdentifier}}",
+  "otpCode": "{{otpCode}}",
+  "channel": "EMAIL",
+  "purpose": "REGISTRATION"
+}
+
+###
+# group: 09 - OTP & Either-Or Account Verification (Email & WhatsApp)
+# @name 9. Debug - Get Latest WhatsApp OTP Code
+GET {{baseUrl}}/api/auth/otp/debug?identifier={{whatsappPhone}}
+
+###
+# group: 09 - OTP & Either-Or Account Verification (Email & WhatsApp)
+# @name 10. Verify OTP via WhatsApp -> Auto-Activate User & Return JWT
+POST {{baseUrl}}/api/auth/otp/verify
+Content-Type: application/json
+
+{
+  "identifier": "{{whatsappPhone}}",
+  "otpCode": "{{otpCode}}",
+  "channel": "WHATSAPP",
+  "purpose": "REGISTRATION"
+}
+
+###
+# group: 09 - OTP & Either-Or Account Verification (Email & WhatsApp)
+# @name 11. Login After Either Verification (200 OK)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{otpIdentifier}}",
+  "password": "Password@123"
+}
+
+
+###
+# group: 10 - Internal Staff vs. Ecosystem Realm Separation & Employee Linking
+# @name 1. Internal Staff Login - Admin
+POST {{baseUrl}}/api/admin/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@vis.com",
+  "password": "Admin@123"
+}
+
+###
+# group: 10 - Internal Staff vs. Ecosystem Realm Separation & Employee Linking
+# @name 2. Internal Staff Login - Manager
+POST {{baseUrl}}/api/admin/auth/login
+Content-Type: application/json
+
+{
+  "email": "manager@vis.com",
+  "password": "Manager@123"
+}
+
+###
+# group: 10 - Internal Staff vs. Ecosystem Realm Separation & Employee Linking
+# @name 3. Negative Test - Ecosystem User Blocked at Staff Login (401)
+POST {{baseUrl}}/api/admin/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{ventureEmail}}",
+  "password": "Password@123"
+}
+
+###
+# group: 10 - Internal Staff vs. Ecosystem Realm Separation & Employee Linking
+# @name 4. Negative Test - Staff User Blocked at Public Login (403)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@vis.com",
+  "password": "Admin@123"
+}
+
+###
+# group: 10 - Internal Staff vs. Ecosystem Realm Separation & Employee Linking
+# @name 5. Venture Links Employee Directly
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "candidate.engineer@vis.com",
+  "password": "Password@123",
+  "firstName": "Sami",
+  "lastName": "Developer",
+  "phoneNumber": "+966555443322",
+  "role": "EMPLOYEE",
+  "employerVentureId": 1,
+  "jobTitle": "Lead AI Engineer"
+}
+
+###
+# group: 10 - Internal Staff vs. Ecosystem Realm Separation & Employee Linking
+# @name 6. Verify Employee Email via POST
+POST {{baseUrl}}/api/auth/verify-email?token={{employeeVerificationToken}}
+
+###
+# group: 10 - Internal Staff vs. Ecosystem Realm Separation & Employee Linking
+# @name 7. Ecosystem User Login - Venture-linked EMPLOYEE
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "candidate.engineer@vis.com",
+  "password": "Password@123"
+}
+
+###
+# group: 10 - Internal Staff vs. Ecosystem Realm Separation & Employee Linking
+# @name 8. Staff Authorization Check - Manager Accesses Approvals (200 OK)
+GET {{baseUrl}}/api/manager/approvals
+Authorization: Bearer {{managerToken}}
+
+###
+# group: 10 - Internal Staff vs. Ecosystem Realm Separation & Employee Linking
+# @name 9. Ecosystem User Denied Access to Staff Management (403)
+GET {{baseUrl}}/api/manager/approvals
+Authorization: Bearer {{employeeToken}}
+
+
+###
+# group: 11 - CMS Global Footer, Static Support Pages & Contact Us Inquiries
+# @name 1. Get Global Footer (Default English)
+GET {{baseUrl}}/api/cms/footer
+Accept-Language: en-US,en;q=0.9
+
+###
+# group: 11 - CMS Global Footer, Static Support Pages & Contact Us Inquiries
+# @name 2. Get Global Footer (Arabic - Accept-Language: ar)
+GET {{baseUrl}}/api/cms/footer
+Accept-Language: ar-SA,ar;q=0.9
+
+###
+# group: 11 - CMS Global Footer, Static Support Pages & Contact Us Inquiries
+# @name 3. Update Global Footer (Staff Admin / Manager)
+PUT {{baseUrl}}/api/cms/footer
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "language": "en",
+  "company_brief": "Virtual Incubator is the premier ecosystem empowering founders, experienced mentors, and strategic investors to build, scale, and fund next-generation ventures.",
+  "support_links": [
+    {
+      "label": "FAQ",
+      "url": "/pages/faq",
+      "slug": "faq"
+    },
+    {
+      "label": "Privacy Policy",
+      "url": "/pages/privacy-policy",
+      "slug": "privacy-policy"
+    },
+    {
+      "label": "Terms of Service",
+      "url": "/pages/terms-of-service",
+      "slug": "terms-of-service"
+    }
+  ],
+  "contact_us": {
+    "email": "contact@vis.com",
+    "phone": "+966 11 123 4567",
+    "address": "King Fahd Road, Al Olaya, Riyadh, Kingdom of Saudi Arabia",
+    "social_links": [
+      {
+        "platform": "linkedin",
+        "url": "https://linkedin.com/company/virtual-incubator",
+        "icon": "linkedin"
+      },
+      {
+        "platform": "x",
+        "url": "https://x.com/virtualincubator",
+        "icon": "x"
+      },
+      {
+        "platform": "whatsapp",
+        "url": "https://wa.me/966111234567",
+        "icon": "whatsapp"
+      }
+    ]
+  },
+  "copyright_text": "© 2027 Virtual Incubator System. All rights reserved."
+}
+
+###
+# group: 11 - CMS Global Footer, Static Support Pages & Contact Us Inquiries
+# @name 4. Get Support Page - FAQ (Default English)
+GET {{baseUrl}}/api/cms/pages/faq
+Accept-Language: en-US,en;q=0.9
+
+###
+# group: 11 - CMS Global Footer, Static Support Pages & Contact Us Inquiries
+# @name 5. Get Support Page - FAQ (Arabic)
+GET {{baseUrl}}/api/cms/pages/faq
+Accept-Language: ar-SA,ar;q=0.9
+
+###
+# group: 11 - CMS Global Footer, Static Support Pages & Contact Us Inquiries
+# @name 6. Get Support Page - Privacy Policy
+GET {{baseUrl}}/api/cms/pages/privacy-policy
+
+###
+# group: 11 - CMS Global Footer, Static Support Pages & Contact Us Inquiries
+# @name 7. Get Support Page - Terms of Service
+GET {{baseUrl}}/api/cms/pages/terms-of-service
+
+###
+# group: 11 - CMS Global Footer, Static Support Pages & Contact Us Inquiries
+# @name 8. Update Support Page (Staff Admin / Manager)
+PUT {{baseUrl}}/api/cms/pages/privacy-policy
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "title": "Updated Privacy Policy 2027",
+  "content": "# Privacy Policy\n\n**Effective Date: January 1, 2027**\n\nAll venture data is securely protected.",
+  "is_published": true,
+  "language": "en"
+}
+
+###
+# group: 11 - CMS Global Footer, Static Support Pages & Contact Us Inquiries
+# @name 9. Public Submit Contact Message
+POST {{baseUrl}}/api/cms/contact-messages
+Content-Type: application/json
+
+{
+  "full_name": "Fahad Al-Khatib",
+  "email": "fahad.founder@iotscale.sa",
+  "phone_number": "+966555444333",
+  "subject": "Hardware IoT Acceleration Track Inquiry",
+  "message": "We are developing Smart City IoT sensors in Dammam and would like to know if technical lab equipment is provided."
+}
+
+###
+# group: 11 - CMS Global Footer, Static Support Pages & Contact Us Inquiries
+# @name 10. Public Submit Contact Message - Arabic
+POST {{baseUrl}}/api/cms/contact-messages
+Accept-Language: ar-SA,ar;q=0.9
+Content-Type: application/json
+
+{
+  "full_name": "عبدالله الشمري",
+  "email": "abdullah.mentor@advisor.sa",
+  "phone_number": "+966500112233",
+  "subject": "استفسار عن الانضمام لشبكة المرشدين",
+  "message": "أود الاستفسار عن الشروط المطلوبة للانضمام كمرشد معتمد في مجال الذكاء الاصطناعي."
+}
+
+###
+# group: 11 - CMS Global Footer, Static Support Pages & Contact Us Inquiries
+# @name 11. List Contact Messages - Staff Paginated
+GET {{baseUrl}}/api/cms/contact-messages?page=0&size=20&sort=createdAt,desc
+Authorization: Bearer {{managerToken}}
+
+###
+# group: 11 - CMS Global Footer, Static Support Pages & Contact Us Inquiries
+# @name 12. Filter Contact Messages by Status (NEW) - Staff
+GET {{baseUrl}}/api/cms/contact-messages?status=NEW&page=0&size=20
+Authorization: Bearer {{managerToken}}
+
+###
+# group: 11 - CMS Global Footer, Static Support Pages & Contact Us Inquiries
+# @name 13. Update Contact Message Status & Notes - Staff
+PATCH {{baseUrl}}/api/cms/contact-messages/1/status
+Authorization: Bearer {{managerToken}}
+Content-Type: application/json
+
+{
+  "status": "IN_PROGRESS",
+  "admin_notes": "Followed up with candidate founder via phone and forwarded pitch deck to intake committee."
+}

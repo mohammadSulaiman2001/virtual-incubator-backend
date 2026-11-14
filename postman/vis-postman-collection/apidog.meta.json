@@ -1,0 +1,7 @@
+{
+  "version": "1",
+  "name": "vis-postman-collection2",
+  "description": "Production-ready Postman collection for Virtual Incubator System (VIS) Spring Boot 3 backend. Features Multi-Language Email Verification Templates (Accept-Language header: ar/en), Advanced Manager Approvals Filtering (JPA Specifications for role, status, keyword, pagination, sorting), Dynamic CMS Signup Fields, and Role Lifecycle Management.",
+  "type": "collection",
+  "ignore": []
+}

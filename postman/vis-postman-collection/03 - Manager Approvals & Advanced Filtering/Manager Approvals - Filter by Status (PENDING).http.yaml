@@ -1,0 +1,33 @@
+method: get
+url: "{{baseUrl}}/api/manager/approvals?status=PENDING&page=0&size=10&sort=crea\
+  tedAt,desc"
+name: Manager Approvals - Filter by Status (PENDING)
+parameters:
+  query:
+    - name: status
+      value: PENDING
+    - name: page
+      value: "0"
+    - name: size
+      value: "10"
+    - name: sort
+      value: createdAt,desc
+  header:
+    - name: Authorization
+      value: Bearer {{managerToken}}
+postProcessors:
+  - id: post_3mbc_bbx
+    type: customScript
+    data: >-
+      pm.test("Status code is 200 OK", function () {
+          pm.response.to.have.status(200);
+      });
+
+      var jsonData = pm.response.json();
+
+      pm.test("Pending users list returned with submitted CMS answers", function
+      () {
+          pm.expect(jsonData.data.content).to.be.an("array");
+      });
+    defaultEnable: true
+    enable: true

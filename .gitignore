@@ -1,0 +1,10 @@
+.idea/
+target/
+*.iml
+
+# Environment and secrets
+.env
+*.env
+application-local.yml
+application-local.yaml
+application-local.properties

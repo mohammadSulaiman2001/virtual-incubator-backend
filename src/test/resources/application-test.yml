@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: virtual-incubator-test
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+  datasource:
+    url: jdbc:h2:mem:vis_test_db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: test-google-client-id
+            client-secret: test-google-client-secret
+            scope:
+              - openid
+              - profile
+              - email
+  mail:
+    host: localhost
+    port: 2525
+    properties:
+      mail:
+        smtp:
+          connectiontimeout: 300
+          timeout: 300
+          writetimeout: 300
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+
+app:
+  storage:
+    type: local
+    upload-dir: ./target/uploads-test
+  jwt:
+    secret: test-only-jwt-secret-change-me
+    expiration-ms: 3600000
+  email:
+    verification-base-url: http://localhost:8080/api/v1/auth/verify-email
+    token-expiration-hours: 24
+    from: test@vis.com
