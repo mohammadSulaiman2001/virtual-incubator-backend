@@ -12,9 +12,9 @@ spring:
       max-file-size: 20MB
       max-request-size: 25MB
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/vis_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
-    username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:}
+    url: ${DB_URL:jdbc:mysql://${MYSQLHOST:localhost}:${MYSQLPORT:3306}/${MYSQLDATABASE:vis_db}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:${MYSQLUSER:root}}
+    password: ${DB_PASSWORD:${MYSQLPASSWORD:}}
     driver-class-name: ${DB_DRIVER:com.mysql.cj.jdbc.Driver}
   security:
     oauth2:

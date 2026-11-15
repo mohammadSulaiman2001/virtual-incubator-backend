@@ -121,3 +121,12 @@ service environment variables if email verification is required.
 Render provides the API URL after the first successful deployment. The service uses
 the `PORT` value supplied by Render and connects to the provisioned PostgreSQL
 database automatically.
+
+## 🚂 Railway Deployment
+
+Railway can deploy this repository using the included `Dockerfile` and
+`railway.toml`. Create a Railway project, add a **MySQL** service, then deploy
+this GitHub repository as a service. Railway's MySQL variables
+(`MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, and `MYSQLPASSWORD`)
+are read automatically by the application. Set `JWT_SECRET` in the service
+variables before using the API.
