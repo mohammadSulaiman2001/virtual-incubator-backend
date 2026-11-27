@@ -34,9 +34,13 @@ public class JwtService {
         byte[] keyBytes;
         try {
             keyBytes = Decoders.BASE64.decode(jwtConfig.getSecret());
-        } catch (IllegalArgumentException e) {
-            // Fallback to UTF-8 bytes if not valid base64
-            keyBytes = jwtConfig.getSecret().getBytes(StandardCharsets.UTF_8);
+        } catch (RuntimeException e) {
+            // jjwt throws DecodingException (not IllegalArgumentException) on bad base64.
+            try {
+                keyBytes = Decoders.BASE64URL.decode(jwtConfig.getSecret());
+            } catch (RuntimeException e2) {
+                keyBytes = jwtConfig.getSecret().getBytes(StandardCharsets.UTF_8);
+            }
         }
         return Keys.hmacShaKeyFor(keyBytes);
     }
