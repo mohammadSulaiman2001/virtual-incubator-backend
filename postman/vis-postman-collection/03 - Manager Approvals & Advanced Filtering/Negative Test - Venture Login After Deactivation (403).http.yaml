@@ -1,0 +1,27 @@
+method: post
+url: "{{baseUrl}}/api/auth/login"
+name: Negative Test - Venture Login After Deactivation (403)
+parameters:
+  header:
+    - name: Content-Type
+      value: application/json
+requestBody:
+  type: application/json
+  data: |-
+    {
+      "email": "{{ventureEmail}}",
+      "password": "Password@123"
+    }
+postProcessors:
+  - id: post_WbkBPQkI
+    type: customScript
+    data: |-
+      pm.test("Status code is 403 Forbidden", function () {
+          pm.response.to.have.status(403);
+      });
+      var jsonData = pm.response.json();
+      pm.test("Asserts status is DEACTIVATED", function () {
+          pm.expect(jsonData.data.accountStatus).to.eql("DEACTIVATED");
+      });
+    defaultEnable: true
+    enable: true

@@ -1,0 +1,14 @@
+.git
+.idea
+.codex
+.agents
+.aws
+target
+uploads
+.env
+.env.*
+*.log
+*.pem
+*.key
+postman
+src/main/resources/application-local.yml

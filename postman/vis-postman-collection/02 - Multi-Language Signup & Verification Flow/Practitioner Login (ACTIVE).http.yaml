@@ -1,0 +1,31 @@
+method: post
+url: "{{baseUrl}}/api/auth/login"
+name: Practitioner Login (ACTIVE)
+parameters:
+  header:
+    - name: Content-Type
+      value: application/json
+requestBody:
+  type: application/json
+  data: |-
+    {
+      "email": "{{learnerEmail}}",
+      "password": "Password@123"
+    }
+postProcessors:
+  - id: post_OiEe0pLZ
+    type: customScript
+    data: |-
+      pm.test("Status code is 200 OK", function () {
+          pm.response.to.have.status(200);
+      });
+      var jsonData = pm.response.json();
+      pm.test("Practitioner successfully received JWT", function () {
+          pm.expect(jsonData.data.token).to.not.be.empty;
+          pm.expect(jsonData.data.status).to.eql("ACTIVE");
+      });
+      if (jsonData.data && jsonData.data.token) {
+          pm.collectionVariables.set("userToken", jsonData.data.token);
+      }
+    defaultEnable: true
+    enable: true

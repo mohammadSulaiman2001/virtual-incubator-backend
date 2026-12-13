@@ -1,0 +1,10 @@
+# Retains the existing repository's legacy Railway configuration.
+# For new services, Dockerfile detection and dashboard settings also work directly.
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/api/common/country-prefixes"
+healthcheckTimeout = 180
+restartPolicyType = "ON_FAILURE"

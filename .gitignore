@@ -1,0 +1,15 @@
+/target/
+/uploads/
+/.idea/
+*.iml
+.env
+.env.*
+!.env.example
+/.aws/
+/.codex/
+/.agents/
+*.log
+*.pem
+*.key
+**/apidog.private.env.json
+/src/main/resources/application-local.yml

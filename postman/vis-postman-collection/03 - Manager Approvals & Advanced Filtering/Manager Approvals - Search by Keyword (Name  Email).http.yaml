@@ -1,0 +1,31 @@
+method: get
+url: "{{baseUrl}}/api/manager/approvals?keyword=Sarah&page=0&size=10&sort=creat\
+  edAt,desc"
+name: Manager Approvals - Search by Keyword (Name / Email)
+parameters:
+  query:
+    - name: keyword
+      value: Sarah
+    - name: page
+      value: "0"
+    - name: size
+      value: "10"
+    - name: sort
+      value: createdAt,desc
+  header:
+    - name: Authorization
+      value: Bearer {{managerToken}}
+postProcessors:
+  - id: post_qLEJinOf
+    type: customScript
+    data: |-
+      pm.test("Status code is 200 OK", function () {
+          pm.response.to.have.status(200);
+      });
+      var jsonData = pm.response.json();
+      pm.test("Matching results returned", function () {
+          pm.expect(jsonData.success).to.be.true;
+          pm.expect(jsonData.data.content).to.be.an("array");
+      });
+    defaultEnable: true
+    enable: true

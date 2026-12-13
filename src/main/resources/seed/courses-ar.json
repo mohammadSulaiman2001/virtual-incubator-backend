@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "startup-foundations-ar",
+    "title": "أساسيات تأسيس المشاريع الناشئة",
+    "description": "تعرّف على كيفية تحديد مشكلة العميل والتحقق من الطلب وتصميم نموذج عمل أولي. هذه دورة تجريبية متاحة لجميع المختبرين.",
+    "instructorName": "أكاديمية الحاضنة الافتراضية",
+    "category": "Entrepreneurship",
+    "visibility": "PUBLIC",
+    "price": 0,
+    "lessons": [
+      { "title": "فهم مشكلة العميل", "durationMinutes": 15 },
+      { "title": "التحقق من جدوى فكرة المشروع", "durationMinutes": 20 }
+    ]
+  },
+  {
+    "slug": "mentorship-growth-ar",
+    "title": "تنمية المشاريع من خلال الإرشاد",
+    "description": "مسار تعليمي مخصص للمتعلم والمشروع التجريبي، يتناول أهداف النمو والتجارب العملية.",
+    "instructorName": "مرشد الحاضنة الافتراضية",
+    "category": "Mentorship",
+    "visibility": "RESTRICTED",
+    "price": 0,
+    "lessons": [
+      { "title": "تحديد أهداف نمو قابلة للقياس", "durationMinutes": 20 },
+      { "title": "التخطيط لأول تجربة نمو", "durationMinutes": 25 }
+    ]
+  },
+  {
+    "slug": "mentor-private-workshop-ar",
+    "title": "ورشة عمل خاصة بالمرشد",
+    "description": "ورشة خاصة بالمرشد الذي أنشأها وموظفي الإدارة، دون تعيينات أولية للمتعلمين أو المشاريع.",
+    "instructorName": "مرشد الحاضنة الافتراضية",
+    "category": "Mentorship",
+    "visibility": "PRIVATE",
+    "price": 0,
+    "lessons": [
+      { "title": "التحضير لجلسة إرشادية", "durationMinutes": 15 },
+      { "title": "تقييم تقدم المشروع", "durationMinutes": 20 }
+    ]
+  },
+  {
+    "slug": "investment-readiness-ar",
+    "title": "الاستعداد للاستثمار",
+    "description": "تعلّم إعداد العرض الاستثماري وفهم الافتراضات المالية. توضح هذه الدورة المدفوعة التجريبية حالة التسجيل بانتظار الدفع.",
+    "instructorName": "أكاديمية الحاضنة الافتراضية",
+    "category": "Investment",
+    "visibility": "PUBLIC",
+    "price": 99,
+    "lessons": [
+      { "title": "إعداد العرض المقدم للمستثمرين", "durationMinutes": 25 },
+      { "title": "شرح الافتراضات المالية", "durationMinutes": 30 }
+    ]
+  }
+]

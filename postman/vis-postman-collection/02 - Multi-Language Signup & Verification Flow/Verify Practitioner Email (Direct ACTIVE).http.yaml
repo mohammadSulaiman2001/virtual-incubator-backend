@@ -1,0 +1,23 @@
+method: get
+url: "{{baseUrl}}/api/auth/verify?token={{verificationToken}}"
+name: Verify Practitioner Email (Direct ACTIVE)
+parameters:
+  query:
+    - name: token
+      value: "{{verificationToken}}"
+postProcessors:
+  - id: post_s6DDdRbQ
+    type: customScript
+    data: >-
+      pm.test("Status code is 200 OK", function () {
+          pm.response.to.have.status(200);
+      });
+
+      var jsonData = pm.response.json();
+
+      pm.test("Practitioner status transitioned directly to ACTIVE", function ()
+      {
+          pm.expect(jsonData.data.newStatus).to.eql("ACTIVE");
+      });
+    defaultEnable: true
+    enable: true

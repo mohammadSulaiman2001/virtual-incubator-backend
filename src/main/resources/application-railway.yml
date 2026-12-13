@@ -1,0 +1,28 @@
+# Activate with SPRING_PROFILES_ACTIVE=railway in the Railway service variables.
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://${MYSQLHOST}:${MYSQLPORT:3306}/${MYSQLDATABASE}?allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8}
+    username: ${DB_USERNAME:${MYSQLUSER}}
+    password: ${DB_PASSWORD:${MYSQLPASSWORD}}
+    driver-class-name: ${DB_DRIVER:com.mysql.cj.jdbc.Driver}
+  jpa:
+    hibernate:
+      ddl-auto: ${HIBERNATE_DDL_AUTO:update}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+  seed:
+    admin-password: ${SEED_ADMIN_PASSWORD}
+    manager-password: ${SEED_MANAGER_PASSWORD}
+  courses:
+    seed-demo: ${COURSES_SEED_DEMO:true}
+    demo-password: ${COURSES_DEMO_PASSWORD:}
+  email:
+    verification-base-url: ${EMAIL_VERIFICATION_BASE_URL}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS}

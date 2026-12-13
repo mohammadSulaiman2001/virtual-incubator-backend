@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "startup-foundations",
+    "title": "Startup Foundations",
+    "description": "Learn to identify a customer problem, validate demand, and design a first business model. This sample course is available to every tester.",
+    "instructorName": "VIS Academy",
+    "category": "Entrepreneurship",
+    "visibility": "PUBLIC",
+    "price": 0,
+    "lessons": [
+      { "title": "Understanding the Customer Problem", "durationMinutes": 15 },
+      { "title": "Validating Your Business Idea", "durationMinutes": 20 }
+    ]
+  },
+  {
+    "slug": "mentorship-growth",
+    "title": "Mentorship Growth",
+    "description": "An assigned learning path for the demo learner and venture, covering growth goals and practical experiments.",
+    "instructorName": "VIS Mentor",
+    "category": "Mentorship",
+    "visibility": "RESTRICTED",
+    "price": 0,
+    "lessons": [
+      { "title": "Setting Measurable Growth Goals", "durationMinutes": 20 },
+      { "title": "Planning Your First Growth Experiment", "durationMinutes": 25 }
+    ]
+  },
+  {
+    "slug": "mentor-private-workshop",
+    "title": "Mentor Private Workshop",
+    "description": "A private workshop for the owning mentor and staff. It has no initial learner or venture assignments.",
+    "instructorName": "VIS Mentor",
+    "category": "Mentorship",
+    "visibility": "PRIVATE",
+    "price": 0,
+    "lessons": [
+      { "title": "Preparing a Coaching Session", "durationMinutes": 15 },
+      { "title": "Evaluating Venture Progress", "durationMinutes": 20 }
+    ]
+  },
+  {
+    "slug": "investment-readiness",
+    "title": "Investment Readiness",
+    "description": "Prepare a pitch narrative and understand financial assumptions. This sample paid course demonstrates pending-payment enrollment.",
+    "instructorName": "VIS Academy",
+    "category": "Investment",
+    "visibility": "PUBLIC",
+    "price": 99,
+    "lessons": [
+      { "title": "Building Your Investor Pitch", "durationMinutes": 25 },
+      { "title": "Explaining Financial Assumptions", "durationMinutes": 30 }
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+method: get
+url: "{{baseUrl}}/api/manager/approvals?role=VENTURE&status=PENDING&keyword=&pa\
+  ge=0&size=10&sort=createdAt,desc"
+name: Manager Approvals - Filter by Role (VENTURE)
+parameters:
+  query:
+    - name: role
+      value: VENTURE
+    - name: status
+      value: PENDING
+    - name: keyword
+      value: ""
+    - name: page
+      value: "0"
+    - name: size
+      value: "10"
+    - name: sort
+      value: createdAt,desc
+  header:
+    - name: Authorization
+      value: Bearer {{managerToken}}
+postProcessors:
+  - id: post_u56YrdWz
+    type: customScript
+    data: |-
+      pm.test("Status code is 200 OK", function () {
+          pm.response.to.have.status(200);
+      });
+      var jsonData = pm.response.json();
+      pm.test("Paginated approvals returned for VENTURE", function () {
+          pm.expect(jsonData.success).to.be.true;
+          pm.expect(jsonData.data.content).to.be.an("array");
+      });
+    defaultEnable: true
+    enable: true

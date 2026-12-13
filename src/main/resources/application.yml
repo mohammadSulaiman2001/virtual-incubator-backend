@@ -1,0 +1,80 @@
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+    include-binding-errors: always
+
+spring:
+  application:
+    name: virtual-incubator
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+  datasource:
+    url: ${DB_URL:jdbc:mysql://${MYSQLHOST:localhost}:${MYSQLPORT:3306}/${MYSQLDATABASE:vis_db}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:${MYSQLUSER:root}}
+    password: ${DB_PASSWORD:${MYSQLPASSWORD:}}
+    driver-class-name: ${DB_DRIVER:com.mysql.cj.jdbc.Driver}
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:google-oauth-client-id-placeholder}
+            client-secret: ${GOOGLE_CLIENT_SECRET:google-oauth-client-secret-placeholder}
+            scope:
+              - openid
+              - profile
+              - email
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:true}
+          starttls:
+            enable: ${MAIL_STARTTLS_ENABLED:true}
+
+app:
+  seed:
+    admin-password: ${SEED_ADMIN_PASSWORD:Admin@123}
+    manager-password: ${SEED_MANAGER_PASSWORD:Manager@123}
+  courses:
+    seed-demo: ${COURSES_SEED_DEMO:false}
+    demo-password: ${COURSES_DEMO_PASSWORD:CoursesDemo@123}
+    video:
+      bucket: ${COURSES_S3_BUCKET:}
+      region: ${AWS_REGION:us-east-1}
+      prefix: courses/
+      ttl-seconds: 300
+  storage:
+    type: ${STORAGE_TYPE:local}
+    upload-dir: ${UPLOAD_DIR:./uploads}
+    s3:
+      bucket: ${AWS_S3_BUCKET:virtual-incubator-bucket}
+      region: ${AWS_REGION:us-east-1}
+      public-base-url: ${AWS_S3_BASE_URL:https://virtual-incubator-bucket.s3.amazonaws.com}
+  jwt:
+    # 256-bit base64-encoded secret key
+    secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000} # 24 hours
+  email:
+    verification-base-url: ${EMAIL_VERIFICATION_BASE_URL:http://localhost:8080/api/auth/verify}
+    token-expiration-hours: 24
+    from: ${MAIL_FROM:no-reply@vis.com}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:*}
+    allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+    allowed-headers: "*"

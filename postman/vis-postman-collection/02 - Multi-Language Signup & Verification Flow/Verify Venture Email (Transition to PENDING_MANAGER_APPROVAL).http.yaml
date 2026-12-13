@@ -1,0 +1,20 @@
+method: get
+url: "{{baseUrl}}/api/auth/verify?token={{verificationToken}}"
+name: Verify Venture Email (Transition to PENDING_MANAGER_APPROVAL)
+parameters:
+  query:
+    - name: token
+      value: "{{verificationToken}}"
+postProcessors:
+  - id: post_5N0HnZle
+    type: customScript
+    data: |-
+      pm.test("Status code is 200 OK", function () {
+          pm.response.to.have.status(200);
+      });
+      var jsonData = pm.response.json();
+      pm.test("Venture status is now PENDING_MANAGER_APPROVAL", function () {
+          pm.expect(jsonData.data.newStatus).to.eql("PENDING_MANAGER_APPROVAL");
+      });
+    defaultEnable: true
+    enable: true
